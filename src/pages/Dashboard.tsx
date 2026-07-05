@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
   TrendingUp,
-  TrendingDown,
   DollarSign,
   Users,
   CreditCard,
@@ -26,7 +25,7 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-import { supabase, Customer, Invoice, Subscription, Payment } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/auth-context';
 
 // Mock data for charts (would be real data in production)
@@ -117,7 +116,7 @@ export function Dashboard() {
       // Calculate recent payments total
       let recentPaymentsTotal = 0;
       if (paymentsRes.data) {
-        paymentsRes.data.forEach((p) => {
+        (paymentsRes.data as any[]).forEach((p: any) => {
           recentPaymentsTotal += p.amount_cents / 100;
         });
       }
@@ -315,7 +314,7 @@ export function Dashboard() {
                     borderRadius: '12px',
                   }}
                   labelStyle={{ color: '#fff' }}
-                  formatter={(value: number) => [`$${value.toLocaleString()}`, '']}
+                  formatter={(value: any) => [`$${Number(value).toLocaleString()}`, '']}
                 />
                 <Area
                   type="monotone"

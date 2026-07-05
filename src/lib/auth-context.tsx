@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { supabase, Profile, subscribeToTable } from './supabase';
 
 const DEMO_USER_KEY = 'phoenix-billing-demo-user';
 
@@ -14,6 +15,7 @@ export interface DemoUser {
 
 interface AuthContextType {
   user: DemoUser | null;
+  profile: Profile | null;
   loading: boolean;
   signUp: (email: string, password: string, fullName?: string) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
@@ -25,6 +27,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<DemoUser | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -45,6 +48,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setLoading(false);
   }, []);
+
+  // Reactively fetch and subscribe to user profiles table updates
+  useEffect(() => {
+    if (!user) {
+      setProfile(null);
+      return;
+    }
+
+    const loadProfile = () => {
+      supabase
+        .from('profiles')
+        .select('*')
+        .eq('user_id', user.id)
+        .then(({ data }) => {
+          if (data && data.length > 0) {
+            setProfile(data[0]);
+          } else {
+            // Default profile creation if none found
+            const defaultProfile: Profile = {
+              id: 'prof_1',
+              user_id: user.id,
+              full_name: user.name || 'Demo User',
+              avatar_url: null,
+              company_name: 'Phoenix Billing Inc',
+              role: 'owner',
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            };
+            supabase
+              .from('profiles')
+              .insert(defaultProfile)
+              .then(() => {
+                setProfile(defaultProfile);
+              });
+          }
+        });
+    };
+
+    loadProfile();
+
+    const unsubscribe = subscribeToTable((tableName) => {
+      if (tableName === 'profiles') {
+        loadProfile();
+      }
+    });
+
+    return () => {
+      unsubscribe();
+    };
+  }, [user]);
 
   async function signIn(email: string, _password: string) {
     // Demo mode: accept any credentials
@@ -75,6 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function signOut() {
     localStorage.removeItem(DEMO_USER_KEY);
     setUser(null);
+    setProfile(null);
   }
 
   async function resetPassword(_email: string) {
@@ -83,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, signUp, signIn, signOut, resetPassword }}>
+    <AuthContext.Provider value={{ user, profile, loading, signUp, signIn, signOut, resetPassword }}>
       {children}
     </AuthContext.Provider>
   );

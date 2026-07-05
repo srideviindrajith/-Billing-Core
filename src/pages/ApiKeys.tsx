@@ -1,17 +1,11 @@
 import { useState, useEffect } from 'react';
 import {
   Plus,
-  Search,
   Key,
   Copy,
-  Eye,
-  EyeOff,
   Trash2,
   X,
-  Check,
   Loader2,
-  Clock,
-  Shield,
   AlertTriangle,
 } from 'lucide-react';
 import { supabase, ApiKey } from '../lib/supabase';

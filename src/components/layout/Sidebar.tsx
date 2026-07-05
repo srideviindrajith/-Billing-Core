@@ -14,13 +14,10 @@ import {
   ShieldCheck,
   UserPlus,
   Key,
-  Bell,
   ChevronLeft,
   ChevronRight,
   Flame,
   LogOut,
-  Moon,
-  Sun,
 } from 'lucide-react';
 import { useAuth } from '../../lib/auth-context';
 

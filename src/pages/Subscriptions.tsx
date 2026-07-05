@@ -2,13 +2,9 @@ import { useState, useEffect } from 'react';
 import {
   Plus,
   Search,
-  Filter,
-  MoreHorizontal,
-  RefreshCw,
   Pause,
   Play,
   XCircle,
-  Edit,
   Trash2,
   Eye,
   X,
@@ -106,7 +102,7 @@ export function Subscriptions() {
 
   async function handleUpdateStatus(id: string, status: string) {
     try {
-      const updateData: Partial<Subscription> = { status };
+      const updateData: Partial<Subscription> = { status: status as Subscription['status'] };
       if (status === 'canceled') {
         updateData.canceled_at = new Date().toISOString();
       }
@@ -472,7 +468,7 @@ function SubscriptionModal({
               )}
               {Array.isArray(selectedPlan.features) && selectedPlan.features.length > 0 && (
                 <ul className="space-y-1">
-                  {selectedPlan.features.map((feature: string, i: number) => (
+                  {(selectedPlan.features as string[]).map((feature: string, i: number) => (
                     <li key={i} className="text-xs text-slate-300 flex items-center gap-2">
                       <Check className="w-3 h-3 text-success-400" />
                       {feature}

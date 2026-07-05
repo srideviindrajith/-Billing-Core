@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   Search,
-  Filter,
   Download,
-  Eye,
   DollarSign,
   CreditCard,
   Wallet,

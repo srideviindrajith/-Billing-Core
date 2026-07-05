@@ -5,7 +5,6 @@ import {
   Package,
   Edit,
   Trash2,
-  Eye,
   X,
   Check,
   Loader2,

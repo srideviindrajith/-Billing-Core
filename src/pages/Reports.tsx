@@ -1,19 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   Download,
   TrendingUp,
-  TrendingDown,
   DollarSign,
   Users,
   CreditCard,
-  FileText,
   ArrowUpRight,
   ArrowDownRight,
-  Calendar,
 } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  BarChart, Bar, PieChart, Pie, Cell, LineChart, Line, Legend,
+  BarChart, Bar, PieChart, Pie, Cell, Line, Legend,
 } from 'recharts';
 import { useAuth } from '../lib/auth-context';
 
@@ -52,7 +49,7 @@ const invoiceStatusData = [
 ];
 
 export function Reports() {
-  const { profile } = useAuth();
+  useAuth();
   const [dateRange, setDateRange] = useState('30d');
 
   const KPICard = ({ title, value, change, trend, icon: Icon }: { title: string; value: string; change?: number; trend?: 'up' | 'down'; icon: typeof DollarSign }) => (
@@ -129,7 +126,7 @@ export function Reports() {
                 <YAxis stroke="#64748b" fontSize={12} tickFormatter={(v) => `$${v / 1000}k`} />
                 <Tooltip
                   contentStyle={{ backgroundColor: 'rgba(15, 23, 42, 0.95)', border: '1px solid rgba(51, 65, 85, 0.5)', borderRadius: '12px' }}
-                  formatter={(value: number) => [`$${(value / 1000).toFixed(0)}k`, '']}
+                  formatter={(value: any) => [`$${(Number(value) / 1000).toFixed(0)}k`, '']}
                 />
                 <Area type="monotone" dataKey="mrr" stroke="#f97316" fill="url(#colorMrr)" strokeWidth={2} name="MRR" />
               </AreaChart>
@@ -171,7 +168,7 @@ export function Reports() {
                 <YAxis stroke="#64748b" fontSize={12} tickFormatter={(v) => `$${v / 1000}k`} />
                 <Tooltip
                   contentStyle={{ backgroundColor: 'rgba(15, 23, 42, 0.95)', border: '1px solid rgba(51, 65, 85, 0.5)', borderRadius: '12px' }}
-                  formatter={(value: number) => [`$${(value / 1000).toFixed(0)}k`, '']}
+                  formatter={(value: any) => [`$${(Number(value) / 1000).toFixed(0)}k`, '']}
                 />
                 <Area type="monotone" dataKey="mrr" stroke="#22c55e" fill="rgba(34, 197, 94, 0.1)" strokeWidth={2} name="MRR" />
                 <Line type="monotone" dataKey="churn" stroke="#ef4444" strokeWidth={2} dot={false} name="Churn" />

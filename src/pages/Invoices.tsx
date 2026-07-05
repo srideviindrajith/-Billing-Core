@@ -2,10 +2,8 @@ import { useState, useEffect } from 'react';
 import {
   Plus,
   Search,
-  Filter,
   FileText,
   Send,
-  Download,
   Eye,
   Edit,
   Trash2,
@@ -13,9 +11,6 @@ import {
   Check,
   Loader2,
   DollarSign,
-  Calendar,
-  Copy,
-  MoreHorizontal,
 } from 'lucide-react';
 import { supabase, Invoice, Customer, InvoiceItem } from '../lib/supabase';
 import { useAuth } from '../lib/auth-context';

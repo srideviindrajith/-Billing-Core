@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   Search,
-  Filter,
   Clock,
-  User,
   Activity,
   Download,
   Eye,
