@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Phoenix Orange primary */
+    --color-primary-50: 255 247 237;
+    --color-primary-100: 254 236 220;
+    --color-primary-200: 254 215 179;
+    --color-primary-300: 253 186 123;
+    --color-primary-400: 251 146 60;
+    --color-primary-500: 249 115 22;
+    --color-primary-600: 234 88 12;
+    --color-primary-700: 194 65 12;
+    --color-primary-800: 154 52 18;
+    --color-primary-900: 124 45 18;
+    --color-primary-950: 69 26 3;
+
+    /* Emerald success */
+    --color-success-50: 236 253 245;
+    --color-success-100: 220 252 231;
+    --color-success-200: 187 247 208;
+    --color-success-300: 134 239 172;
+    --color-success-400: 74 222 128;
+    --color-success-500: 34 197 94;
+    --color-success-600: 22 163 74;
+    --color-success-700: 21 128 61;
+    --color-success-800: 22 101 52;
+    --color-success-900: 20 83 45;
+
+    /* Amber warning */
+    --color-warning-50: 255 251 235;
+    --color-warning-100: 254 243 199;
+    --color-warning-200: 253 230 138;
+    --color-warning-300: 252 211 77;
+    --color-warning-400: 251 191 36;
+    --color-warning-500: 245 158 11;
+    --color-warning-600: 217 119 6;
+    --color-warning-700: 180 83 9;
+    --color-warning-800: 146 64 14;
+    --color-warning-900: 120 53 15;
+
+    /* Rose error */
+    --color-error-50: 255 241 242;
+    --color-error-100: 255 228 230;
+    --color-error-200: 254 205 211;
+    --color-error-300: 253 164 175;
+    --color-error-400: 251 113 133;
+    --color-error-500: 244 63 94;
+    --color-error-600: 225 29 72;
+    --color-error-700: 190 18 60;
+    --color-error-800: 159 18 57;
+    --color-error-900: 136 15 46;
+
+    /* Slate neutral */
+    --color-slate-50: 248 250 252;
+    --color-slate-100: 241 245 249;
+    --color-slate-200: 226 232 240;
+    --color-slate-300: 203 213 225;
+    --color-slate-400: 148 163 184;
+    --color-slate-500: 100 116 139;
+    --color-slate-600: 71 85 105;
+    --color-slate-700: 51 65 85;
+    --color-slate-800: 30 41 59;
+    --color-slate-900: 15 23 42;
+    --color-slate-950: 2 6 23;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-slate-800;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full hover:bg-slate-600 transition-colors;
+  }
+
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-slate-900/50 backdrop-blur-xl border border-slate-800/50 rounded-2xl shadow-2xl;
+  }
+
+  .glass-card-subtle {
+    @apply bg-slate-900/30 backdrop-blur-lg border border-slate-800/30 rounded-xl;
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600;
+  }
+
+  .gradient-glow {
+    background: radial-gradient(ellipse at center, rgba(249, 115, 22, 0.15) 0%, transparent 70%);
+  }
+
+  .kpi-card {
+    @apply glass-card p-6 relative overflow-hidden transition-all duration-300 hover:border-primary-500/20;
+  }
+
+  .kpi-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-50 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
+  }
+
+  .kpi-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-500 hover:bg-primary-400 text-white font-medium rounded-xl transition-all duration-200 shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-xl border border-slate-700 transition-all duration-200 hover:border-slate-600 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 hover:bg-slate-800/50 text-slate-300 hover:text-slate-100 font-medium rounded-xl transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-error-500/10 hover:bg-error-500/20 text-error-400 hover:text-error-300 font-medium rounded-xl border border-error-500/20 transition-all duration-200;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all duration-200;
+  }
+
+  .input-error {
+    @apply border-error-500 focus:ring-error-500/50;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-success-500/15 text-success-400 border border-success-500/20;
+  }
+
+  .badge-warning {
+    @apply bg-warning-500/15 text-warning-400 border border-warning-500/20;
+  }
+
+  .badge-error {
+    @apply bg-error-500/15 text-error-400 border border-error-500/20;
+  }
+
+  .badge-primary {
+    @apply bg-primary-500/15 text-primary-400 border border-primary-500/20;
+  }
+
+  .badge-neutral {
+    @apply bg-slate-500/15 text-slate-400 border border-slate-500/20;
+  }
+
+  .table-container {
+    @apply glass-card overflow-hidden;
+  }
+
+  .table-header {
+    @apply px-6 py-4 bg-slate-800/50 border-b border-slate-800;
+  }
+
+  .table-row {
+    @apply px-6 py-4 border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all duration-200;
+  }
+
+  .nav-item-active {
+    @apply bg-primary-500/10 text-primary-400 hover:text-primary-300 hover:bg-primary-500/15 border-l-2 border-primary-500;
+  }
+
+  .chart-container {
+    @apply glass-card p-6;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50;
+  }
+
+  .modal-content {
+    @apply glass-card p-6 max-w-lg w-full mx-auto shadow-2xl shadow-black/30;
+  }
+
+  .spinner {
+    @apply animate-spin rounded-full border-2 border-slate-700 border-t-primary-500;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-primary-500;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.3);
+  }
+
+  .glow-success {
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.3);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .metric-highlight {
+    @apply relative;
+  }
+
+  .metric-highlight::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-400 rounded-full;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-2 ring-primary-500/50 ring-offset-2 ring-offset-slate-950;
+  }
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(100, 116, 139, 0.1);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.recharts-default-tooltip {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(51, 65, 85, 0.5) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(12px) !important;
+}
